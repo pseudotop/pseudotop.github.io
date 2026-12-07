@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fff4e0" />
+    <meta name="description" content="규칙이 계속 바뀌는 6초 릴레이 서바이벌. 순발력으로 최고 기록에 도전해요." />
+    <title>순발력 서바이벌 릴레이</title>
+
+    <!--
+      PWA(설치형 웹 앱) 설정이에요. 앱인토스(.ait) 번들에도 같이 들어가지만,
+      토스 앱에서는 서비스 워커를 등록하지 않아 게임 동작에는 영향이 없어요.
+      경로는 모두 상대 경로라 GitHub Pages 같은 하위 폴더 호스팅에서도 맞아요.
+    -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="서바이벌 릴레이" />
+    <meta name="application-name" content="서바이벌 릴레이" />
+    <!--
+      첫 화면 즉시 표시용 최소 스타일이에요.
+      앱 번들(JS/CSS)을 기다리지 않고도 게임 화면이 바로 뜨도록 index.html 안에 직접 둬요.
+      (검수 기준: 미니앱 최초 접속 시간, 첫 화면 1초 내 진입)
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #fff4e0;
+        color: #2b2118;
+        font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard',
+          'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        word-break: keep-all;
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #boot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 100%;
+        text-align: center;
+        background:
+          radial-gradient(circle at 20% 15%, #ffe08a 0 18%, transparent 46%),
+          radial-gradient(circle at 82% 78%, #b9f0e4 0 16%, transparent 44%),
+          #fff4e0;
+      }
+      #boot .boot-face {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 88px;
+        height: 88px;
+        border-radius: 28px;
+        background: #ff7a3d;
+        color: #fff;
+        font-size: 44px;
+        box-shadow: 0 8px 0 #e05f27;
+        animation: boot-bounce 1s ease-in-out infinite;
+      }
+      #boot h1 {
+        margin: 6px 0 0;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      #boot p {
+        margin: 0;
+        font-size: 13px;
+        color: #8a7a68;
+      }
+      #boot .boot-dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      #boot .boot-dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ffb27a;
+        animation: boot-dot 1s ease-in-out infinite;
+      }
+      #boot .boot-dots i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      #boot .boot-dots i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes boot-bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @keyframes boot-dot {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.85);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-face,
+        #boot .boot-dots i {
+          animation: none;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-d2Fx1FqH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CGxEjhTg.css">
+  </head>
+  <body>
+    <!-- React 가 마운트되면 이 내용은 사라져요. 번들이 늦게 실행돼도 흰 화면을 남기지 않아요. -->
+    <div id="root">
+      <div id="boot" role="status" aria-live="polite">
+        <div class="boot-face" aria-hidden="true">⚡</div>
+        <h1>순발력 서바이벌 릴레이</h1>
+        <p>규칙이 계속 바뀌어요. 준비하고 있어요</p>
+        <div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </body>
+</html>
